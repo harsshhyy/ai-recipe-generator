@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.name }} - Recipe{% endblock %}
+
+{% block content %}
+    <div class="recipe-container">
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+
+        <div class="recipe-hero-card">
+            <div class="recipe-hero-image">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80" alt="Plated dish">
+            </div>
+            <div class="recipe-header">
+                <h2>{{ recipe.name }}</h2>
+                <div class="recipe-meta">
+                    <span class="meta-badge time">⏱️ {{ recipe.cooking_time }}</span>
+                    <span class="meta-badge difficulty">⚡ {{ recipe.difficulty }}</span>
+                    <span class="meta-tag">{{ recipe.cuisine }} · {{ recipe.diet }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="recipe-section">
+            <h3>Ingredients</h3>
+            <div class="ingredients">
+                {% for item in recipe.ingredients %}
+                    <div class="ingredient-item">• {{ item }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="recipe-section">
+            <h3>Instructions</h3>
+            <ol class="instructions">
+                {% for step in recipe.instructions %}
+                    <li>{{ step }}</li>
+                {% endfor %}
+            </ol>
+        </div>
+        
+        <div class="actions">
+            <button onclick="window.print()" class="btn">Print Recipe</button>
+            <a href="{{ url_for('home') }}" class="btn">Generate Another</a>
+        </div>
+    </div>
+{% endblock %}
